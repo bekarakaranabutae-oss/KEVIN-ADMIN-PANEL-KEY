@@ -1,126 +1,258 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kevin Taake | Bio</title>
-  <style>
-    * { margin:0; padding:0; box-sizing:border-box; font-family: 'Arial', sans-serif; }
-    body { background: #0f2027; color: #fff; line-height:1.6; }
-    a { text-decoration:none; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KEVIN TAAKE | Web Source Extractor</title>
 
-    .container { max-width:1000px; margin:0 auto; padding:20px; }
-
-    header { text-align:center; padding:50px 0; }
-    header img { width:150px; height:150px; border-radius:50%; border:3px solid #ffdd57; object-fit:cover; }
-    header h1 { font-size:3rem; margin-top:20px; color:#ffdd57; }
-    header p { font-size:1.2rem; color:#ccc; margin-top:10px; }
-
-    .nav-links { text-align:center; margin-top:20px; }
-    .nav-links a {
-      display:inline-block; margin:5px 10px; padding:10px 20px; background:#ffdd57; color:#000; border-radius:5px; transition:0.3s;
-    }
-    .nav-links a:hover { background:#fff; transform:scale(1.05); }
-
-    section { padding:50px 0; border-bottom:1px solid #333; }
-    section h2 { font-size:2rem; color:#ffdd57; margin-bottom:20px; text-align:center; }
-    section p { max-width:800px; margin:0 auto 20px auto; text-align:center; }
-
-    .skills, .projects { display:flex; flex-wrap:wrap; justify-content:center; gap:20px; }
-    .skills div, .projects div {
-      background:rgba(255, 221, 87, 0.2); padding:20px; border-radius:10px; width:200px; text-align:center; transition:0.3s;
-    }
-    .skills div:hover, .projects div:hover { transform:scale(1.05); background:rgba(255, 221, 87,0.4); }
-
-    .contact form { max-width:500px; margin:0 auto; display:flex; flex-direction:column; gap:15px; }
-    .contact input, .contact textarea { padding:10px; border-radius:5px; border:none; }
-    .contact button { padding:10px; background:#ffdd57; border:none; color:#000; border-radius:5px; cursor:pointer; transition:0.3s; }
-    .contact button:hover { background:#fff; }
-
-    .love-bio { background: rgba(255, 0, 150, 0.2); padding:30px; border-radius:15px; max-width:700px; margin:20px auto; text-align:center; }
-    .love-bio p { color:#ff99cc; font-size:1.1rem; }
-    .love-bio h3 { color:#ff69b4; margin-bottom:15px; }
-
-    footer { text-align:center; padding:20px; color:#aaa; margin-top:20px; }
-  </style>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#07111f;
+  color:#eaf4ff;
+  font-family:Arial,sans-serif;
+  padding:18px;
+}
+header{
+  text-align:center;
+  padding:25px 10px;
+}
+header h1{color:#36a9ff;font-size:25px}
+header p{color:#9db4cc;margin-top:8px}
+.container{max-width:1000px;margin:auto}
+.card{
+  background:#101f32;
+  border:1px solid #263e59;
+  border-radius:14px;
+  padding:18px;
+  margin-bottom:17px;
+}
+h2{font-size:17px;margin-bottom:13px;color:#54baff}
+input{
+  width:100%;
+  padding:15px;
+  background:#071525;
+  color:white;
+  border:1px solid #31516e;
+  border-radius:8px;
+  outline:none;
+  font-size:15px;
+}
+button{
+  padding:12px 16px;
+  border:0;
+  border-radius:8px;
+  background:#087ee5;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  margin:7px 5px 0 0;
+}
+button:hover{background:#159cff}
+button.secondary{background:#29415d}
+textarea{
+  width:100%;
+  height:400px;
+  resize:vertical;
+  background:#030b14;
+  color:#7ee8b2;
+  border:1px solid #29415d;
+  padding:14px;
+  border-radius:9px;
+  font-family:monospace;
+  font-size:13px;
+  line-height:1.6;
+}
+.status{color:#8db3d7;margin-top:12px;font-size:13px}
+iframe{
+  width:100%;
+  height:350px;
+  background:white;
+  border:0;
+  border-radius:8px;
+}
+.links a{color:#54baff;display:block;margin:10px 0;word-break:break-all}
+footer{text-align:center;color:#7992aa;padding:20px;font-size:12px}
+</style>
 </head>
+
 <body>
-  <div class="container">
-    <!-- Header -->
-    <header>
-      <img src="profile.jpg" alt="Kevin Taake">
-      <h1>Kevin Taake</h1>
-      <p>White Hat Hacker | Tech Explorer | Online Creator from Kiribati</p>
-      <div class="nav-links">
-        <a href="#about">About Me</a>
-        <a href="#love">My Love</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </header>
+<div class="container">
 
-    <!-- About Section -->
-    <section id="about">
-      <h2>About Me</h2>
-      <p>Hello! I'm Kevin Taake, a passionate White Hat enthusiast from Kiribati. I love exploring new technologies, improving online security, and sharing my knowledge with the world. My goal is to create cool, creative online profiles and contribute to the tech community.</p>
-    </section>
+<header>
+<h1>KEVIN TAAKE 🇰🇮</h1>
+<p>UNIVERSAL WEBSITE SOURCE EXTRACTOR</p>
+<p>WEB URL → HTML → SOURCE CODE</p>
+</header>
 
-    <!-- Love Section -->
-    <section id="love">
-      <h2>My Love</h2>
-      <div class="love-bio">
-        <img src="https://bekarakaranabutae-oss.github.io/MY-LOVE-MADE-BY-KEVIN-/" alt="Fernanda Object Nei Teresa 😗" style="width:200px; height:200px; border-radius:50%; border:3px solid #ff69b4; object-fit:cover; margin-bottom:15px;">
-        <h3>Fernanda Object Nei Teresa 😗</h3>
-        <p>I tangiriko nee 😗 – You are always in my heart and thoughts. Every moment is brighter because of you. Together we share memories, smiles, and endless happiness. 💖</p>
-      </div>
-    </section>
+<div class="card">
+<h2>🌐 Website URL</h2>
+<input id="url" type="url"
+placeholder="https://example.com">
 
-    <!-- Skills Section -->
-    <section id="skills">
-      <h2>Skills</h2>
-      <div class="skills">
-        <div>Cybersecurity</div>
-        <div>Web Development</div>
-        <div>Python Programming</div>
-        <div>Ethical Hacking</div>
-        <div>UI/UX Design</div>
-      </div>
-    </section>
+<button onclick="extract()">EXTRACT HTML CODE</button>
+<button class="secondary" onclick="clearAll()">CLEAR</button>
 
-    <!-- Projects Section -->
-    <section id="projects">
-      <h2>Projects</h2>
-      <div class="projects">
-        <div>
-          <h3>Online Portfolio</h3>
-          <p>Check out my portfolio of work and online profiles.</p>
-          <a href="https://bekarakaranabutae-oss.github.io/MY-PORTFOLIO/" target="_blank">View</a>
-        </div>
-        <div>
-          <h3>Telegram Bot</h3>
-          <p>Interactive bot project for Telegram.</p>
-          <a href="https://t.me/kevintaake" target="_blank">View</a>
-        </div>
-      </div>
-    </section>
+<p class="status" id="status">
+Ready to extract website source.
+</p>
+</div>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-      <h2>Contact Me</h2>
-      <form>
-        <input type="text" placeholder="Your Name" required>
-        <input type="email" placeholder="Your Email" required>
-        <textarea placeholder="Your Message" rows="5" required></textarea>
-        <button type="submit">Send Message</button>
-      </form>
-      <p style="text-align:center; margin-top:10px;">Or connect via <a href="https://t.me/kevintaake" target="_blank" style="color:#ffdd57;">Telegram</a> | <a href="https://github.com/kevintaake" target="_blank" style="color:#ffdd57;">GitHub</a></p>
-    </section>
+<div class="card">
+<h2>💻 HTML SOURCE CODE</h2>
 
-    <!-- Footer -->
-    <footer>
-      &copy; 2026 Kevin Taake | All rights reserved
-    </footer>
-  </div>
+<textarea id="code"
+placeholder="Extracted HTML will appear here..."></textarea>
+
+<button onclick="copyCode()">COPY HTML</button>
+<button onclick="downloadCode()">DOWNLOAD HTML</button>
+<button class="secondary" onclick="previewCode()">PREVIEW CODE</button>
+</div>
+
+<div class="card">
+<h2>👁️ WEBSITE PREVIEW</h2>
+<iframe id="preview"
+sandbox="allow-scripts allow-forms"></iframe>
+</div>
+
+<div class="card">
+<h2>📁 SOURCE FILE LINKS</h2>
+<div id="links" class="links">
+CSS and JavaScript links will appear here.
+</div>
+</div>
+
+<footer>
+KEVIN TAAKE 🇰🇮 | CYBER DEVELOPER<br>
+Website Source Extractor
+</footer>
+
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function getURL(){
+  let value = $('url').value.trim();
+  if(!value) throw Error("Enter a website URL first.");
+
+  let parsed = new URL(value);
+
+  if(!['http:','https:'].includes(parsed.protocol))
+    throw Error("Only HTTP and HTTPS websites are supported.");
+
+  return parsed;
+}
+
+async function extract(){
+  try{
+    const target = getURL();
+
+    $('status').textContent =
+      "Connecting to website...";
+
+    // Public HTML proxy. The proxy may reject some websites.
+    const proxy =
+      "https://api.allorigins.win/raw?url=" +
+      encodeURIComponent(target.href);
+
+    const response = await fetch(proxy);
+
+    if(!response.ok)
+      throw Error("Website extraction failed.");
+
+    const html = await response.text();
+
+    if(!html || !/<html|<!doctype/i.test(html))
+      throw Error("No usable HTML source returned.");
+
+    $('code').value = html;
+
+    $('status').textContent =
+      "Successfully retrieved publicly accessible HTML!";
+
+    findAssets(html,target);
+
+  }catch(error){
+    $('status').textContent =
+      "Error: " + error.message +
+      " Try another publicly accessible website.";
+  }
+}
+
+function findAssets(html,base){
+  const doc = new DOMParser().parseFromString(
+    html,"text/html"
+  );
+
+  const found = new Set();
+
+  doc.querySelectorAll('link[rel="stylesheet"]').forEach(el=>{
+    if(el.href) found.add(el.href);
+  });
+
+  doc.querySelectorAll('script[src]').forEach(el=>{
+    if(el.src) found.add(el.src);
+  });
+
+  $('links').innerHTML = "";
+
+  if(!found.size){
+    $('links').textContent = "No external CSS or JS links found.";
+    return;
+  }
+
+  found.forEach(link=>{
+    const a=document.createElement('a');
+    a.href=link;
+    a.target="_blank";
+    a.rel="noopener noreferrer";
+    a.textContent=link;
+    $('links').appendChild(a);
+  });
+}
+
+function copyCode(){
+  const code=$('code').value;
+  if(!code)return alert("No HTML code available.");
+
+  navigator.clipboard.writeText(code)
+    .then(()=>alert("HTML copied!"))
+    .catch(()=>alert("Copy unavailable. Select and copy manually."));
+}
+
+function downloadCode(){
+  const code=$('code').value;
+  if(!code)return alert("No HTML code available.");
+
+  const blob=new Blob([code],{
+    type:"text/html;charset=utf-8"
+  });
+
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="index.html";
+  a.click();
+
+  URL.revokeObjectURL(a.href);
+}
+
+function previewCode(){
+  const code=$('code').value;
+  if(!code)return alert("No code to preview.");
+
+  $('preview').srcdoc=code;
+}
+
+function clearAll(){
+  $('url').value="";
+  $('code').value="";
+  $('links').innerHTML="";
+  $('preview').srcdoc="";
+  $('status').textContent="Ready to extract website source.";
+}
+</script>
+
 </body>
 </html>
