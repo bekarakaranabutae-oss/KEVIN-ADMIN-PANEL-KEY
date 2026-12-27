@@ -4,255 +4,69 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>KEVIN TAAKE | Web Source Extractor</title>
-
-<style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{
-  background:#07111f;
-  color:#eaf4ff;
-  font-family:Arial,sans-serif;
-  padding:18px;
-}
-header{
-  text-align:center;
-  padding:25px 10px;
-}
-header h1{color:#36a9ff;font-size:25px}
-header p{color:#9db4cc;margin-top:8px}
-.container{max-width:1000px;margin:auto}
-.card{
-  background:#101f32;
-  border:1px solid #263e59;
-  border-radius:14px;
-  padding:18px;
-  margin-bottom:17px;
-}
-h2{font-size:17px;margin-bottom:13px;color:#54baff}
-input{
-  width:100%;
-  padding:15px;
-  background:#071525;
-  color:white;
-  border:1px solid #31516e;
-  border-radius:8px;
-  outline:none;
-  font-size:15px;
-}
-button{
-  padding:12px 16px;
-  border:0;
-  border-radius:8px;
-  background:#087ee5;
-  color:white;
-  font-weight:bold;
-  cursor:pointer;
-  margin:7px 5px 0 0;
-}
-button:hover{background:#159cff}
-button.secondary{background:#29415d}
-textarea{
-  width:100%;
-  height:400px;
-  resize:vertical;
-  background:#030b14;
-  color:#7ee8b2;
-  border:1px solid #29415d;
-  padding:14px;
-  border-radius:9px;
-  font-family:monospace;
-  font-size:13px;
-  line-height:1.6;
-}
-.status{color:#8db3d7;margin-top:12px;font-size:13px}
-iframe{
-  width:100%;
-  height:350px;
-  background:white;
-  border:0;
-  border-radius:8px;
-}
-.links a{color:#54baff;display:block;margin:10px 0;word-break:break-all}
-footer{text-align:center;color:#7992aa;padding:20px;font-size:12px}
-</style>
+<meta name="theme-color" content="#07111f">
+<title>KEVIN TAAKE | Web Extractor</title>
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-<div class="container">
 
-<header>
-<h1>KEVIN TAAKE 🇰🇮</h1>
-<p>UNIVERSAL WEBSITE SOURCE EXTRACTOR</p>
-<p>WEB URL → HTML → SOURCE CODE</p>
+<header class="header">
+  <div class="logo">KEVIN TAAKE 🇰🇮</div>
+  <p>UNIVERSAL WEB SOURCE EXTRACTOR</p>
+  <span class="online">● SYSTEM READY</span>
 </header>
 
-<div class="card">
-<h2>🌐 Website URL</h2>
-<input id="url" type="url"
-placeholder="https://example.com">
+<main class="container">
 
-<button onclick="extract()">EXTRACT HTML CODE</button>
-<button class="secondary" onclick="clearAll()">CLEAR</button>
+<section class="card">
+  <h2>🌐 Website URL</h2>
+  <input id="website" type="url"
+    placeholder="https://example.com">
+  <button id="extractBtn">EXTRACT WEBSITE CODE</button>
+  <p id="status">Ready. Enter a public website URL.</p>
+</section>
 
-<p class="status" id="status">
-Ready to extract website source.
-</p>
-</div>
+<section class="card">
+  <h2>💻 HTML SOURCE EDITOR</h2>
+  <textarea id="htmlCode"
+    spellcheck="false"
+    placeholder="Your extracted HTML will appear here..."></textarea>
 
-<div class="card">
-<h2>💻 HTML SOURCE CODE</h2>
+  <div class="buttons">
+    <button id="copyBtn">COPY HTML</button>
+    <button id="downloadBtn">DOWNLOAD HTML</button>
+    <button id="previewBtn">PREVIEW</button>
+  </div>
+</section>
 
-<textarea id="code"
-placeholder="Extracted HTML will appear here..."></textarea>
+<section class="card">
+  <h2>📁 CSS & JAVASCRIPT FILES</h2>
+  <div id="assets">No files extracted yet.</div>
+  <button id="zipBtn">DOWNLOAD PROJECT ZIP</button>
+</section>
 
-<button onclick="copyCode()">COPY HTML</button>
-<button onclick="downloadCode()">DOWNLOAD HTML</button>
-<button class="secondary" onclick="previewCode()">PREVIEW CODE</button>
-</div>
+<section class="card">
+  <h2>👁️ LIVE WEBSITE PREVIEW</h2>
+  <iframe id="preview"
+    sandbox="allow-scripts allow-forms allow-popups"
+    referrerpolicy="no-referrer"></iframe>
+</section>
 
-<div class="card">
-<h2>👁️ WEBSITE PREVIEW</h2>
-<iframe id="preview"
-sandbox="allow-scripts allow-forms"></iframe>
-</div>
+<section class="card">
+  <h2>ℹ️ ABOUT</h2>
+  <p>
+    Extract publicly accessible website source code.
+    View HTML, discover linked assets, edit your code,
+    and download your project.
+  </p>
+  <p class="credit">Created & Hosted by Kevin Taake 🇰🇮</p>
+</section>
 
-<div class="card">
-<h2>📁 SOURCE FILE LINKS</h2>
-<div id="links" class="links">
-CSS and JavaScript links will appear here.
-</div>
-</div>
+</main>
 
-<footer>
-KEVIN TAAKE 🇰🇮 | CYBER DEVELOPER<br>
-Website Source Extractor
-</footer>
+<footer>KEVIN TAAKE 🇰🇮 | DIGITAL DEVELOPER</footer>
 
-</div>
-
-<script>
-const $ = id => document.getElementById(id);
-
-function getURL(){
-  let value = $('url').value.trim();
-  if(!value) throw Error("Enter a website URL first.");
-
-  let parsed = new URL(value);
-
-  if(!['http:','https:'].includes(parsed.protocol))
-    throw Error("Only HTTP and HTTPS websites are supported.");
-
-  return parsed;
-}
-
-async function extract(){
-  try{
-    const target = getURL();
-
-    $('status').textContent =
-      "Connecting to website...";
-
-    // Public HTML proxy. The proxy may reject some websites.
-    const proxy =
-      "https://api.allorigins.win/raw?url=" +
-      encodeURIComponent(target.href);
-
-    const response = await fetch(proxy);
-
-    if(!response.ok)
-      throw Error("Website extraction failed.");
-
-    const html = await response.text();
-
-    if(!html || !/<html|<!doctype/i.test(html))
-      throw Error("No usable HTML source returned.");
-
-    $('code').value = html;
-
-    $('status').textContent =
-      "Successfully retrieved publicly accessible HTML!";
-
-    findAssets(html,target);
-
-  }catch(error){
-    $('status').textContent =
-      "Error: " + error.message +
-      " Try another publicly accessible website.";
-  }
-}
-
-function findAssets(html,base){
-  const doc = new DOMParser().parseFromString(
-    html,"text/html"
-  );
-
-  const found = new Set();
-
-  doc.querySelectorAll('link[rel="stylesheet"]').forEach(el=>{
-    if(el.href) found.add(el.href);
-  });
-
-  doc.querySelectorAll('script[src]').forEach(el=>{
-    if(el.src) found.add(el.src);
-  });
-
-  $('links').innerHTML = "";
-
-  if(!found.size){
-    $('links').textContent = "No external CSS or JS links found.";
-    return;
-  }
-
-  found.forEach(link=>{
-    const a=document.createElement('a');
-    a.href=link;
-    a.target="_blank";
-    a.rel="noopener noreferrer";
-    a.textContent=link;
-    $('links').appendChild(a);
-  });
-}
-
-function copyCode(){
-  const code=$('code').value;
-  if(!code)return alert("No HTML code available.");
-
-  navigator.clipboard.writeText(code)
-    .then(()=>alert("HTML copied!"))
-    .catch(()=>alert("Copy unavailable. Select and copy manually."));
-}
-
-function downloadCode(){
-  const code=$('code').value;
-  if(!code)return alert("No HTML code available.");
-
-  const blob=new Blob([code],{
-    type:"text/html;charset=utf-8"
-  });
-
-  const a=document.createElement("a");
-  a.href=URL.createObjectURL(blob);
-  a.download="index.html";
-  a.click();
-
-  URL.revokeObjectURL(a.href);
-}
-
-function previewCode(){
-  const code=$('code').value;
-  if(!code)return alert("No code to preview.");
-
-  $('preview').srcdoc=code;
-}
-
-function clearAll(){
-  $('url').value="";
-  $('code').value="";
-  $('links').innerHTML="";
-  $('preview').srcdoc="";
-  $('status').textContent="Ready to extract website source.";
-}
-</script>
-
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
